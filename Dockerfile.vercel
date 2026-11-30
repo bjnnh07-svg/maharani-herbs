@@ -35,13 +35,19 @@ COPY . .
 # Memasukkan hasil build Vite
 COPY --from=assets /app/public/build ./public/build
 
-# Menginstal dependency Laravel
+# Memasang dependency Laravel
 RUN composer install \
     --no-dev \
     --prefer-dist \
     --optimize-autoloader \
     --no-interaction \
     --no-scripts
+
+# Menjalankan Laravel package discovery secara manual
+RUN frankenphp php-cli artisan package:discover --ansi
+
+# Menggunakan Caddyfile milik project
+COPY Caddyfile /etc/frankenphp/Caddyfile
 
 # Menyiapkan folder Laravel
 RUN mkdir -p \
