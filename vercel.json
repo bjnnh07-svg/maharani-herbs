@@ -4,7 +4,9 @@
   "services": {
     "app": {
       "root": ".",
-      "entrypoint": "Dockerfile.vercel"
+      "entrypoint": "Dockerfile.vercel",
+    "runtime": "container"
+
     }
   },
   "rewrites": [
