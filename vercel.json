@@ -5,8 +5,7 @@
     "app": {
       "root": ".",
       "entrypoint": "Dockerfile.vercel",
-    "runtime": "container"
-
+      "runtime": "container"
     }
   },
   "rewrites": [
